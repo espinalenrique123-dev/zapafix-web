@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reparación artesanal de calzado en Alajuela. Precio fijo de ₡7,000 por servicio y 30 días de garantía.">
+  <title>ZapaFix — Reparación de Calzado</title>
+  <link rel="stylesheet" href="/css/styles.css?v=23">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap">
+</head>
+<body>
+  <nav class="navbar" id="app-navbar" aria-label="Navegación principal" hidden>
+    <div class="nav-inner">
+      <a class="logo" href="#inicio" aria-label="ZapaFix, inicio">
+        <img src="/imagen/zapafix-logo.png?v=2" alt="ZapaFix" style="height:44px; display:block;">
+      </a>
+      <button class="btn-carrito" type="button" data-abrir-carrito aria-label="Abrir carrito">
+        <span aria-hidden="true">🛒</span>
+        <span>Carrito</span>
+        <span class="contador-carrito" data-contador-carrito>0</span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#inicio">Portada</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#trabajos">Trabajos</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#como-funciona">¿Cómo funciona?</a></li>
+        <li><a href="#mis-reparaciones">Mis reparaciones</a></li>
+        <li><a href="#agendar">Agendar cita</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><button class="nav-logout" type="button" data-cerrar-sesion>Salir</button></li>
+      </ul>
+    </div>
+    <div class="mobile-more-menu" id="mobile-more-menu" hidden>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#como-funciona">¿Cómo funciona?</a>
+      <a href="#mis-reparaciones">Mis reparaciones</a>
+      <a href="#contacto">Contacto</a>
+      <button type="button" data-cerrar-sesion>Salir</button>
+    </div>
+    <div class="mobile-nav" aria-label="Navegación móvil">
+      <a href="#inicio">
+        <span class="mobile-nav-icon" aria-hidden="true">⌂</span>
+        <span>Inicio</span>
+      </a>
+      <a href="#servicios">
+        <span class="mobile-nav-icon" aria-hidden="true">◇</span>
+        <span>Servicios</span>
+      </a>
+      <a href="#trabajos">
+        <span class="mobile-nav-icon" aria-hidden="true">▣</span>
+        <span>Trabajos</span>
+      </a>
+      <a href="#agendar">
+        <span class="mobile-nav-icon" aria-hidden="true">▤</span>
+        <span>Cita</span>
+      </a>
+      <button type="button" class="mobile-more-button" aria-expanded="false" aria-controls="mobile-more-menu">
+        <span class="mobile-nav-icon" aria-hidden="true">···</span>
+        <span>Más</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="carrito-panel" id="carrito-panel" aria-hidden="true">
+    <div class="carrito-cabecera">
+      <h2>Tu carrito</h2>
+      <button class="carrito-cerrar" type="button" data-cerrar-carrito aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="carrito-lista" id="carrito-lista"></div>
+    <div class="carrito-pie">
+      <div class="carrito-total">
+        <span>Total</span>
+        <strong id="carrito-total">₡0</strong>
+      </div>
+      <button class="btn-gold" id="btn-finalizar-compra" type="button">Pagar</button>
+    </div>
+  </div>
+  <div class="carrito-fondo" data-cerrar-carrito hidden></div>
+
+  <main>
+    <section class="acceso" id="acceso">
+      <div class="acceso-panel">
+        <img class="acceso-logo" src="/imagen/zapafix-logo.png?v=2" alt="ZapaFix">
+        <p class="seccion-tag">Alajuela, Costa Rica</p>
+        <h1 id="acceso-titulo">Tu calzado merece una segunda vida</h1>
+        <p class="acceso-intro">Ingresá a tu cuenta para conocer nuestros servicios y solicitar una cita.</p>
+
+        <form id="form-login" class="form-acceso" data-auth-form>
+          <div class="campo">
+            <label for="login-email">Correo electrónico</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          </div>
+          <div class="campo">
+            <label for="login-password">Contraseña</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn-gold btn-full" type="submit">Iniciar sesión</button>
+          <p class="auth-switch">¿No tenés cuenta? <button class="auth-link" type="button" data-auth-view="registro">Crear cuenta</button></p>
+        </form>
+
+        <form id="form-registro" class="form-acceso" data-auth-form hidden>
+          <div class="campo">
+            <label for="registro-nombre">Nombre completo</label>
+            <input id="registro-nombre" name="nombre" type="text" autocomplete="name" required maxlength="100">
+          </div>
+          <div class="campo">
+            <label for="registro-email">Correo electrónico</label>
+            <input id="registro-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          </div>
+          <div class="campo">
+            <label for="registro-password">Contraseña (mínimo 8 caracteres)</label>
+            <input id="registro-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <button class="btn-gold btn-full" type="submit">Crear cuenta</button>
+          <p class="auth-switch">¿Ya tenés cuenta? <button class="auth-link" type="button" data-auth-view="login">Iniciar sesión</button></p>
+        </form>
+
+        <form id="form-recuperar" class="form-acceso" data-auth-form hidden>
+          <p class="form-intro">Te enviaremos un enlace para restablecer tu contraseña.</p>
+          <div class="campo">
+            <label for="recuperar-email">Correo electrónico</label>
+            <input id="recuperar-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          </div>
+          <button class="btn-gold btn-full" type="submit">Enviar enlace</button>
+          <p class="auth-switch"><button class="auth-link" type="button" data-auth-view="login">Volver a iniciar sesión</button></p>
+        </form>
+
+        <form id="form-restablecer" class="form-acceso" data-auth-form hidden>
+          <p class="form-intro">Elegí una nueva contraseña para tu cuenta.</p>
+          <div class="campo">
+            <label for="nueva-password">Nueva contraseña (mínimo 8 caracteres)</label>
+            <input id="nueva-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <button class="btn-gold btn-full" type="submit">Guardar contraseña</button>
+          <p class="auth-switch"><button class="auth-link" type="button" data-auth-view="login">Volver a iniciar sesión</button></p>
+        </form>
+        <p id="mensaje-acceso" class="auth-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <p class="hero-tag">Alajuela, Costa Rica</p>
+        <h1>Dale una segunda vida a tus zapatos</h1>
+        <p class="hero-sub">Reparación artesanal en Alajuela para que sigás usando el calzado que te gusta.</p>
+        <p class="hero-price">₡7,000 <span>por servicio · 30 días de garantía</span></p>
+      </div>
+      <div class="hero-deco" aria-hidden="true"></div>
+    </section>
+
+    <section class="seccion seccion-oscura" id="mis-reparaciones">
+      <div class="contenedor contenedor-chico">
+        <p class="seccion-tag">Tus solicitudes</p>
+        <h2>Mis reparaciones</h2>
+        <p class="form-intro">Acá podés revisar las citas y compras que hiciste desde esta cuenta.</p>
+        <h3 class="subtitulo-reparaciones">Citas solicitadas</h3>
+        <div id="lista-reparaciones" class="lista-reparaciones" aria-live="polite">
+          <p class="estado-reparaciones">Cargando tus solicitudes…</p>
+        </div>
+        <h3 class="subtitulo-reparaciones">Mis compras</h3>
+        <div id="lista-pedidos" class="lista-reparaciones" aria-live="polite">
+          <p class="estado-reparaciones">Cargando tus compras…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="pago">
+      <div class="contenedor contenedor-chico">
+        <p class="seccion-tag">Pago simulado</p>
+        <h2>Confirmá tu pago</h2>
+        <p class="form-intro">Revisá tu pedido y elegí cómo vas a pagar.</p>
+        <div class="pago-resumen" id="pago-resumen" aria-live="polite"></div>
+        <form id="form-pago">
+          <fieldset class="metodos-pago">
+            <legend>Método de pago</legend>
+            <label class="metodo-pago">
+              <input type="radio" name="metodo_pago" value="sinpe" required>
+              <span>
+                <strong>SINPE Móvil</strong>
+                <small>Pagás desde la app de tu banco al confirmar el pedido.</small>
+              </span>
+            </label>
+            <label class="metodo-pago">
+              <input type="radio" name="metodo_pago" value="efectivo" required>
+              <span>
+                <strong>Efectivo contra entrega</strong>
+                <small>Pagás en efectivo cuando recibís tu calzado reparado.</small>
+              </span>
+            </label>
+          </fieldset>
+          <p class="aviso-simulado">Pago simulado con fines académicos: no se realiza ningún cobro y no se solicitan ni guardan datos bancarios.</p>
+          <button type="submit" class="btn-gold btn-full" id="btn-confirmar-pago">Confirmar pago</button>
+          <p id="mensaje-pago" role="status" aria-live="polite"></p>
+          <a class="enlace-volver" href="#servicios">← Seguir eligiendo servicios</a>
+        </form>
+      </div>
+    </section>
+
+    <section class="seccion" id="servicios">
+      <div class="contenedor">
+        <p class="seccion-tag">Lo que hacemos</p>
+        <h2>Servicios</h2>
+        <div class="grid-servicios">
+          <article class="card-servicio">
+            <img class="imagen-servicio" src="/imagen/zapafix-Costura.png?v=1" alt="Manos cosiendo cuero a mano">
+            <h3>Costura</h3>
+            <p class="descripcion-servicio">Reparación de costuras sueltas o rotas en cualquier tipo de calzado.</p>
+            <p class="precio-servicio">₡7,000</p>
+            <div class="acciones-servicio">
+              <button class="btn-gold btn-servicio" type="button" data-servicio="Costura" data-descripcion="Reparación de costuras sueltas o rotas en cualquier tipo de calzado.">Ver servicio</button>
+              <button class="btn-agregar" type="button" data-agregar-carrito="Costura" data-precio="7000">Agregar</button>
+            </div>
+          </article>
+          <article class="card-servicio">
+            <img class="imagen-servicio" src="/imagen/zapafix-Pegado.png?v=1" alt="Aplicación de pegamento en la suela de un zapato">
+            <h3>Pegado de suela</h3>
+            <p class="descripcion-servicio">Adherimos suelas despegadas con pegamento industrial de alta resistencia.</p>
+            <p class="precio-servicio">₡7,000</p>
+            <div class="acciones-servicio">
+              <button class="btn-gold btn-servicio" type="button" data-servicio="Pegado de suela" data-descripcion="Adherimos suelas despegadas con pegamento industrial de alta resistencia.">Ver servicio</button>
+              <button class="btn-agregar" type="button" data-agregar-carrito="Pegado de suela" data-precio="7000">Agregar</button>
+            </div>
+          </article>
+          <article class="card-servicio">
+            <img class="imagen-servicio imagen-servicio-tacon" src="/imagen/zapafix-Cambio%20de%20tac%C3%B3n.png?v=1" alt="Pieza de tacón de zapato en reparación">
+            <h3>Cambio de tacón</h3>
+            <p class="descripcion-servicio">Reemplazamos tacones desgastados para devolverle la estabilidad a su calzado.</p>
+            <p class="precio-servicio">₡7,000</p>
+            <div class="acciones-servicio">
+              <button class="btn-gold btn-servicio" type="button" data-servicio="Cambio de tacón" data-descripcion="Reemplazamos tacones desgastados para devolverle la estabilidad a su calzado.">Ver servicio</button>
+              <button class="btn-agregar" type="button" data-agregar-carrito="Cambio de tacón" data-precio="7000">Agregar</button>
+            </div>
+          </article>
+          <article class="card-servicio">
+            <div class="imagen-servicio imagen-servicio-marca" role="img" aria-label="Ícono de limpieza: zapato con destellos">
+              <svg viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+                <path d="M14 58 L14 38 Q14 32 20 32 L40 32 Q46 32 50 38 L58 46 Q62 50 70 51 L96 54 Q106 55 106 62 L106 64 L14 64 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M14 64 L106 64" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M84 14 L87 22 L95 25 L87 28 L84 36 L81 28 L73 25 L81 22 Z" fill="currentColor"/>
+                <path d="M102 30 L104 34 L108 36 L104 38 L102 42 L100 38 L96 36 L100 34 Z" fill="currentColor"/>
+                <path d="M66 22 L67.5 25.5 L71 27 L67.5 28.5 L66 32 L64.5 28.5 L61 27 L64.5 25.5 Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Limpieza</h3>
+            <p class="descripcion-servicio">Limpieza profunda y restauración del color y brillo original.</p>
+            <p class="precio-servicio">₡7,000</p>
+            <div class="acciones-servicio">
+              <button class="btn-gold btn-servicio" type="button" data-servicio="Limpieza" data-descripcion="Limpieza profunda y restauración del color y brillo original.">Ver servicio</button>
+              <button class="btn-agregar" type="button" data-agregar-carrito="Limpieza" data-precio="7000">Agregar</button>
+            </div>
+          </article>
+        </div>
+        <article class="detalle-servicio" id="detalle-servicio" aria-live="polite" hidden>
+          <p class="seccion-tag">Detalle del servicio</p>
+          <h3 id="detalle-servicio-titulo"></h3>
+          <p id="detalle-servicio-descripcion"></p>
+          <p class="precio">₡7,000 <span>· 30 días de garantía</span></p>
+          <a class="btn-gold" id="detalle-servicio-cita" href="#agendar">Agendar este servicio</a>
+        </article>
+        <div class="video-servicio">
+          <p class="seccion-tag texto-centro">Pegado de suela</p>
+          <h3 class="video-titulo">Así trabajamos</h3>
+          <p class="video-intro">Pronto vas a poder ver aquí cómo reparamos una suela despegada.</p>
+          <div class="video-demostracion video-proximamente">
+            <p>Video del proceso próximamente</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-oscura" id="beneficios">
+      <div class="contenedor">
+        <p class="seccion-tag">Por qué reparar</p>
+        <h2>¿Por qué elegir ZapaFix?</h2>
+        <div class="grid-beneficios">
+          <article class="card-servicio beneficio-card">
+            <img class="imagen-beneficio" src="/imagen/ahorro.png?v=1" alt="Bolsa con dinero ahorrado">
+            <h3>Ahorrás</h3>
+            <p>Pagás ₡7.000 en vez de ₡25.000 o más por un par nuevo.</p>
+          </article>
+          <article class="card-servicio beneficio-card">
+            <img class="imagen-beneficio imagen-beneficio-garantia" src="/imagen/Garant%C3%ADa.png?v=1" alt="Sello de garantía">
+            <h3>Garantía de 30 días</h3>
+            <p>Si algo falla después de la reparación, lo corregimos.</p>
+          </article>
+          <article class="card-servicio beneficio-card">
+            <img class="imagen-beneficio imagen-beneficio-whatsapp" src="/imagen/Cotiz%C3%A1s%20por%20WhatsApp%20.png?v=1" alt="Teléfono con dinero para cotizar por WhatsApp">
+            <h3>Cotizás por WhatsApp</h3>
+            <p>Mandás una foto de tu zapato y te respondemos el precio.</p>
+          </article>
+          <article class="card-servicio beneficio-card">
+            <img class="imagen-beneficio imagen-beneficio-zapatos" src="/imagen/Tus%20zapatos%20duraran.%20png.webp?v=1" alt="Zapato de cuero cuidado para alargar su vida útil">
+            <h3>Tus zapatos vuelven a durar</h3>
+            <p>Reparación artesanal para que sigas usando los que te gustan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="trabajos">
+      <div class="contenedor">
+        <p class="seccion-tag">Nuestro trabajo</p>
+        <h2>Trabajos realizados</h2>
+        <p class="galeria-intro">Reparaciones reales hechas en el taller de ZapaFix.</p>
+        <article class="trabajo-destacado">
+          <figure class="trabajo-destacado-foto">
+            <img src="/imagen/costura-despues.jpg?v=1" alt="Zapato de cuero negro con la costura lateral reparada" loading="lazy">
+          </figure>
+          <div class="trabajo-destacado-texto">
+            <p class="seccion-tag">Costura</p>
+            <h3>Zapato de cuero con costura reparada</h3>
+            <p>Reparación de costura en un zapato de cuero negro. Así quedó al terminar el trabajo en el taller.</p>
+            <a class="btn-gold" href="#agendar" data-servicio-cita="Costura">Agendar una costura</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion seccion-oscura" id="opiniones">
+      <div class="contenedor">
+        <p class="seccion-tag texto-centro">Prueba social</p>
+        <h2 class="texto-centro">Opiniones de clientes</h2>
+        <p class="opiniones-intro">Cada reparación cuenta una experiencia diferente. Próximamente podrás ver aquí comentarios reales de clientes satisfechos.</p>
+        <div class="grid-opiniones">
+          <article class="opinion-card">
+            <img class="opinion-imagen opinion-imagen-icono" src="/imagen/zapafix-experiencia.png?v=1" alt="Símbolo de estrella y experiencia">
+            <h3>Tu experiencia importa</h3>
+            <p>Si ya reparaste con ZapaFix, compartí tu opinión y ayudás a otras personas a elegir con confianza.</p>
+          </article>
+          <article class="opinion-card">
+            <img class="opinion-imagen" src="/imagen/costura-despues.jpg?v=1" alt="Zapato de cuero negro con la costura reparada en ZapaFix">
+            <h3>Resultados reales</h3>
+            <p>Conocé el trabajo realizado en nuestra sección de trabajos.</p>
+            <a class="opinion-link" href="#trabajos">Ver trabajos</a>
+          </article>
+          <article class="opinion-card">
+            <img class="opinion-imagen opinion-imagen-icono" src="/imagen/zapafix-opinion.png?v=1" alt="Icono de mensaje para compartir una opinión">
+            <h3>Contanos tu opinión</h3>
+            <p>Envianos tu comentario o una foto del trabajo terminado por WhatsApp.</p>
+            <a class="opinion-link" href="https://wa.me/{{ whatsapp }}?text=Hola%2C%20quiero%20compartir%20mi%20experiencia%20con%20ZapaFix." target="_blank" rel="noopener noreferrer">Enviar opinión</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-oscura" id="como-funciona">
+      <div class="contenedor">
+        <p class="seccion-tag">Simple y rápido</p>
+        <h2>¿Cómo funciona?</h2>
+        <div class="pasos">
+          <article class="paso">
+            <div class="paso-num">01</div>
+            <h3>Nos contactás</h3>
+            <p>Enviás una foto de tu calzado por WhatsApp y acordamos el servicio.</p>
+          </article>
+          <div class="paso-flecha" aria-hidden="true">→</div>
+          <article class="paso">
+            <div class="paso-num">02</div>
+            <h3>Lo reparamos</h3>
+            <p>Trabajamos con cuidado artesanal. Te avisamos cuando esté listo.</p>
+          </article>
+          <div class="paso-flecha" aria-hidden="true">→</div>
+          <article class="paso">
+            <div class="paso-num">03</div>
+            <h3>Te lo entregamos</h3>
+            <p>Recibís tu calzado como nuevo con recibo de garantía de 30 días.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="agendar">
+      <div class="contenedor contenedor-chico">
+        <p class="seccion-tag">Sin filas</p>
+        <h2>Agendar cita</h2>
+        <p class="form-intro">Elegí una fecha preferida. La cita queda pendiente de coordinación y confirmación por WhatsApp.</p>
+        <form id="form-cita">
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: María Rodríguez" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="whatsapp">WhatsApp</label>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ej: 8888-1234" autocomplete="tel" required>
+          </div>
+          <div class="campo">
+            <label for="servicio">Tipo de servicio</label>
+            <select id="servicio" name="servicio" required>
+              <option value="" disabled selected>Seleccioná un servicio</option>
+              <option value="Costura">Costura</option>
+              <option value="Pegado de suela">Pegado de suela</option>
+              <option value="Cambio de tacón">Cambio de tacón</option>
+              <option value="Limpieza">Limpieza</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="fecha">Fecha preferida</label>
+            <input type="date" id="fecha" name="fecha" required>
+          </div>
+          <button type="submit" class="btn-gold btn-full">Solicitar cita</button>
+          <p id="mensaje-form" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="seccion seccion-oscura" id="contacto">
+      <div class="contenedor contacto">
+        <div>
+          <p class="seccion-tag">Estamos en</p>
+          <h2>Alajuela, Costa Rica</h2>
+          <p class="contacto-desc">¿Tenés dudas sobre una reparación? Solicitá una cita y contanos qué necesita tu calzado.</p>
+        </div>
+        <a class="btn-whatsapp" href="https://wa.me/{{ whatsapp }}?text=Hola%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n%20de%20calzado." target="_blank" rel="noopener noreferrer">
+            <svg class="icono-whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.31-1.66a11.86 11.86 0 0 0 5.67 1.44h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.47-8.42ZM12.1 21.76h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.75.98 1-3.66-.24-.38a9.83 9.83 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c0 5.46-4.45 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.08-.12-.27-.2-.57-.35Z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="app-footer" hidden>
+    <div class="contenedor">
+      <a class="logo" href="#inicio">Zapa<span>Fix</span></a>
+      <p>Reparación artesanal de calzado · Alajuela, Costa Rica</p>
+    </div>
+  </footer>
+  <script src="/js/main.js?v=25" defer></script>
+</body>
+</html>

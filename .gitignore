@@ -1,0 +1,42 @@
+# Visual Studio / editores (incluye la carpeta anidada zapafix-web/.vs)
+.vs/
+.vscode/
+.idea/
+.continue/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Secretos y configuración local (variables SMTP, cadena de conexión, etc.)
+.env
+.env.*
+!.env.example
+*.local
+
+# Videos (pesados; se publicarán aparte cuando haya uno propio)
+video/*.mp4
+
+# Imágenes de terceros: se quedan en la computadora pero no se suben
+imagen/Limpieza.png
+imagen/limpieza-despues.jpg
+
+# Bases de datos locales
+*.db
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+*.bak
+
+# Registros: setup_log.txt muestra tu usuario de Windows y rutas locales
+setup_log.txt
+*.log
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store

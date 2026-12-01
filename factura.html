@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprobante {{ numero }} — ZapaFix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/factura.css?v=2">
+</head>
+<body>
+  <nav class="acciones" aria-label="Acciones del comprobante">
+    <a class="btn-secundario" href="/#mis-reparaciones">← Mis reparaciones</a>
+    <button class="btn-gold" type="button" data-imprimir>Imprimir o guardar como PDF</button>
+  </nav>
+
+  <main class="comprobante">
+    <div class="marca-agua" aria-hidden="true">PRUEBA · ACADÉMICO</div>
+
+    <header class="cabecera">
+      <img class="logo" src="/imagen/zapafix-ilustrado.png?v=1" alt="ZapaFix">
+      <div class="cabecera-datos">
+        <h1>Comprobante de servicio</h1>
+        <p>N.º <strong>{{ numero }}</strong> · Fecha: {{ fecha }}</p>
+        <p>ZapaFix — Reparación artesanal de calzado</p>
+        <p>Alajuela, Costa Rica · @zapafix.cr</p>
+      </div>
+    </header>
+
+    <section class="tarjetas">
+      <div class="tarjeta">
+        <h2>Cliente</h2>
+        <p>{{ cliente }}</p>
+        <p>Canal: compra en línea</p>
+      </div>
+      <div class="tarjeta">
+        <h2>Detalle de la orden</h2>
+        <p>Pedido: {{ fecha }}, {{ hora }}</p>
+        <p>Garantía: {{ dias_garantia }} días (hasta {{ garantia_hasta }})</p>
+      </div>
+    </section>
+
+    <table class="detalle">
+      <thead>
+        <tr>
+          <th scope="col">Descripción</th>
+          <th scope="col" class="num">Cant.</th>
+          <th scope="col" class="num">Precio</th>
+          <th scope="col" class="num">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for linea in lineas %}
+        <tr>
+          <td>{{ linea.servicio }}</td>
+          <td class="num">{{ linea.cantidad }}</td>
+          <td class="num">{{ linea.precio }}</td>
+          <td class="num">{{ linea.subtotal }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="totales">
+      <span>Total</span>
+      <strong>{{ total }}</strong>
+    </div>
+
+    <section class="pago">
+      <p><span class="pago-etiqueta">Forma de pago:</span> {{ metodo_pago }} (simulado) · Estado: <strong>Pagado</strong></p>
+    </section>
+
+    <p class="gracias">¡Gracias por confiar en ZapaFix! · Repará. No comprés.</p>
+  </main>
+
+  <script src="/js/factura.js?v=1" defer></script>
+</body>
+</html>
